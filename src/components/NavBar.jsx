@@ -1,18 +1,24 @@
 import { useLayoutEffect, useRef } from "react";
+import Box from "@mui/material/Box";
 
 function NavBar() {
     const headerRef = useRef(null);
 
-    // Publish the header's live height (it wraps at narrow widths) so
-    // in-page anchors scroll to just below the sticky header. Layout effect so
-    // the value is set before first paint.
     useLayoutEffect(() => {
         const header = headerRef.current;
+        if (!header) return;
+
         const root = document.documentElement;
-        const update = () =>
-            root.style.setProperty("--header-height", `${header.offsetHeight}px`);
+
+        const update = () => {
+            root.style.setProperty(
+                "--header-height",
+                `${header.offsetHeight}px`
+            );
+        };
 
         update();
+
         const observer = new ResizeObserver(update);
         observer.observe(header);
 
@@ -23,22 +29,10 @@ function NavBar() {
     }, []);
 
     return (
-        <header ref={headerRef} className="site-header">
-            <nav className="navbar">
-                <h1>
-                    <a href="#about">
-                        CSE 194: Education Equality in California
-                    </a>
-                </h1>
         <Box
-            component="nav"
+            ref={headerRef}
+            component="header"
             sx={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: { xs: "space-between", md: "flex-start" },
-                gap: { xs: 0, md: 1 },
-                px: { xs: 0.5, md: 1 },
-                py: 1,
                 position: "sticky",
                 top: 0,
                 zIndex: 1000,
@@ -47,6 +41,21 @@ function NavBar() {
                 borderColor: "divider",
             }}
         >
+            <Box
+                component="nav"
+                sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    px: 2,
+                    py: 1,
+                }}
+            >
+                <h1>
+                    <a href="#about">
+                        CSE 194: Education Equality in California
+                    </a>
+                </h1>
 
                 <ul>
                     <li><a href="#about">About</a></li>
@@ -54,9 +63,7 @@ function NavBar() {
                     <li><a href="#comparison">Compare Schools</a></li>
                     <li><a href="#sources">Data & Sources</a></li>
                 </ul>
-            </nav>
-        </header>
+            </Box>
+        </Box>
     );
 }
-
-export default NavBar;
