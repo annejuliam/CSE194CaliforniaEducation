@@ -23,7 +23,6 @@ function NavBar() {
     }, []);
 
     return (
-<<<<<<< HEAD
         <header ref={headerRef} className="site-header">
             <nav className="navbar">
                 <h1>
@@ -31,7 +30,6 @@ function NavBar() {
                         CSE 194: Education Equality in California
                     </a>
                 </h1>
-=======
         <Box
             component="nav"
             sx={{
@@ -49,10 +47,6 @@ function NavBar() {
                 borderColor: "divider",
             }}
         >
-            <Typography variant="h6" sx={{ mr: { md: 2 }, fontWeight: 700, fontSize: { xs: '0.95rem', md: '1.15rem' } }}>
-                CA Schools & Inequality
-            </Typography>
->>>>>>> feature/explore-map
 
                 <ul>
                     <li><a href="#about">About</a></li>
