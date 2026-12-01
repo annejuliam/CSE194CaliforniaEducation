@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 
-function NavBar() {
+export default function NavBar() {
     const headerRef = useRef(null);
 
     useLayoutEffect(() => {
