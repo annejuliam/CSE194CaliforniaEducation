@@ -102,14 +102,28 @@ export default function SchoolStatsPanel({
         value={formatEnrollment(school.enrollmentK12)}
       />
       <Stat
-        label="ELA Distance from Standard"
-        value={`${formatDistanceFromStandard(school.elaDistanceFromStandard)}${school.elaDashboardColor ? ` · ${school.elaDashboardColor}` : ''}`}
-        hint={school.elaStudentsTested != null ? `${formatEnrollment(school.elaStudentsTested)} students tested · 2025 Dashboard` : '2025 Dashboard'}
+        label="CAASPP ELA % met/exceeded"
+        value={formatShare(school.caasppElaMetExceededShare)}
+        hint="Ed-Data · levels 3–4 · 2025–26"
       />
       <Stat
-        label="Math Distance from Standard"
+        label="CAASPP Math % met/exceeded"
+        value={formatShare(school.caasppMathMetExceededShare)}
+        hint="Ed-Data · levels 3–4 · 2025–26"
+      />
+      <Stat
+        label="ELA Distance from Standard (state test)"
+        value={`${formatDistanceFromStandard(school.elaDistanceFromStandard)}${school.elaDashboardColor ? ` · ${school.elaDashboardColor}` : ''}`}
+        hint={school.elaStudentsTested != null
+          ? `${formatEnrollment(school.elaStudentsTested)} students tested · 2025 Dashboard (Smarter Balanced)`
+          : '2025 Dashboard (Smarter Balanced)'}
+      />
+      <Stat
+        label="Math Distance from Standard (state test)"
         value={`${formatDistanceFromStandard(school.mathDistanceFromStandard)}${school.mathDashboardColor ? ` · ${school.mathDashboardColor}` : ''}`}
-        hint={school.mathStudentsTested != null ? `${formatEnrollment(school.mathStudentsTested)} students tested · 2025 Dashboard` : '2025 Dashboard'}
+        hint={school.mathStudentsTested != null
+          ? `${formatEnrollment(school.mathStudentsTested)} students tested · 2025 Dashboard (Smarter Balanced)`
+          : '2025 Dashboard (Smarter Balanced)'}
       />
       <Stat
         label="Combined 4-/5-year graduation rate"
@@ -118,7 +132,7 @@ export default function SchoolStatsPanel({
       />
 
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 1 }}>
-        Metrics come from separate CDE files and years. They are shown side by side for
+        Metrics come from separate CDE and Ed-Data files and years. They are shown side by side for
         exploration — not as a single school-quality score.
       </Typography>
     </Box>

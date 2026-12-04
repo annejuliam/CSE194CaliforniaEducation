@@ -5,18 +5,37 @@ import './page-styles/Comparison.css';
 // Keep the original CDS identifier as a string: school names and coordinates
 // are not unique identifiers (four Kearny schools share the same location).
 const measures = [
-    { label: 'Enrollment (K–12)', field: 'enrollment_k12', percent: false },
-    { label: 'Free / reduced-price meal eligibility', field: 'frpm_eligible_share', percent: true },
-    { label: 'Combined four-/five-year graduation rate', field: 'grad_combined_share', percent: true },
+    { label: 'Enrollment (K–12)', field: 'enrollment_k12', kind: 'count' },
+    { label: 'Free / reduced-price meal eligibility', field: 'frpm_eligible_share', kind: 'percent' },
+    { label: 'ELA Distance from Standard (2025 Dashboard)', field: 'ela_distance_from_standard', kind: 'distance', colorField: 'ela_dashboard_color' },
+    { label: 'Math Distance from Standard (2025 Dashboard)', field: 'math_distance_from_standard', kind: 'distance', colorField: 'math_dashboard_color' },
+    { label: 'Combined four-/five-year graduation rate', field: 'grad_combined_share', kind: 'percent' },
 ];
 
-function formatValue(value, percent = false) {
+function formatValue(school, { field, kind, colorField }) {
+    const value = school[field];
     // Do not coerce null or an empty string to zero. A real zero is valid data.
     if (typeof value !== 'number' || !Number.isFinite(value)) return 'Not available';
-    // Source shares are fractions (0–1); Intl performs the percentage conversion.
-    return new Intl.NumberFormat('en-US', percent
-        ? { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }
-        : { maximumFractionDigits: 0 }).format(value);
+
+    if (kind === 'percent') {
+        // Source shares are fractions (0–1); Intl performs the percentage conversion.
+        return new Intl.NumberFormat('en-US', {
+            style: 'percent',
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1,
+        }).format(value);
+    }
+
+    if (kind === 'distance') {
+        const points = new Intl.NumberFormat('en-US', {
+            maximumFractionDigits: 1,
+            signDisplay: 'exceptZero',
+        }).format(value);
+        const color = colorField ? school[colorField] : null;
+        return color ? `${points} · ${color}` : points;
+    }
+
+    return new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
 }
 
 function SchoolSelector({ label, value, onChange }) {
@@ -53,7 +72,11 @@ function Comparison() {
                 {firstId === secondId && <p role="status">You are viewing the same school twice.</p>}
                 <div className="comparison-scroll" tabIndex="0" role="region" aria-label="School comparison table">
                     <table className="comparison-table">
-                        <caption>Enrollment and meal eligibility: 2024–25. Graduation: 2025 Dashboard.</caption>
+                        <caption>
+                            Enrollment and meal eligibility: 2024–25 (pilot) / newer FRPM where joined.
+                            ELA and Math: 2025 California School Dashboard Distance from Standard
+                            (from spring 2025 Smarter Balanced state tests). Graduation: 2025 Dashboard.
+                        </caption>
                         <thead>
                             <tr>
                                 <th scope="col">Measure</th>
@@ -62,22 +85,25 @@ function Comparison() {
                             </tr>
                         </thead>
                         <tbody>
-                            {measures.map(({ label, field, percent }) => (
-                                <tr key={field}>
-                                    <th scope="row">{label}</th>
-                                    <td>{formatValue(firstSchool[field], percent)}</td>
-                                    <td>{formatValue(secondSchool[field], percent)}</td>
+                            {measures.map((measure) => (
+                                <tr key={measure.field}>
+                                    <th scope="row">{measure.label}</th>
+                                    <td>{formatValue(firstSchool, measure)}</td>
+                                    <td>{formatValue(secondSchool, measure)}</td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                <p>Meal eligibility is not household income. Graduation combines four- and
-                    five-year outcomes; its cohort is different from the enrollment population.
-                    These indicators are not a school quality ranking.</p>
-                <p>Household income, test scores, spending, staffing ratios, and AP/IB offerings
-                    are not available in this pilot.</p>
+                <p>Meal eligibility is not household income. Distance from Standard is the
+                    average points above (+) or below (−) the “Standard Met” score on the state
+                    English or math test. Graduation combines four- and five-year outcomes; its
+                    cohort is different from the enrollment population. These indicators are not
+                    a school quality ranking.</p>
+                <p>Household income, spending, staffing ratios, and AP/IB offerings are not
+                    available in this pilot.</p>
                 <p>Sources: <a href="https://www.cde.ca.gov/ds/ad/filessp.asp">CDE meal eligibility and enrollment</a>
+                    {' · '}<a href="https://www.cde.ca.gov/ta/ac/cm/">California School Dashboard academic indicators</a>
                     {' · '}<a href="https://www.cde.ca.gov/ta/ac/cm/graddatafiles.asp">CDE graduation data</a>.
                     School selection uses the CDE directory snapshot from October 29, 2026.</p>
             </div>

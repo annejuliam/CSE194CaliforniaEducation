@@ -24,7 +24,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": -2.4,
+    "ela_students_tested": 279,
+    "ela_dashboard_color": "Yellow",
+    "math_distance_from_standard": -49.3,
+    "math_students_tested": 279,
+    "math_dashboard_color": "Green"
   },
   {
     "cds_code": "37683383731213",
@@ -51,7 +57,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 24.8,
+    "ela_students_tested": 190,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -80.8,
+    "math_students_tested": 191,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683380107177",
@@ -78,7 +90,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": -40.9,
+    "ela_students_tested": 286,
+    "ela_dashboard_color": "Orange",
+    "math_distance_from_standard": -101.4,
+    "math_students_tested": 292,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683383732781",
@@ -105,7 +123,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 52.3,
+    "ela_students_tested": 597,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -8.9,
+    "math_students_tested": 596,
+    "math_dashboard_color": "Green"
   },
   {
     "cds_code": "37683383732997",
@@ -132,7 +156,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": -17.4,
+    "ela_students_tested": 433,
+    "ela_dashboard_color": "Yellow",
+    "math_distance_from_standard": -110.3,
+    "math_students_tested": 432,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683380107094",
@@ -159,7 +189,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 74.6,
+    "ela_students_tested": 79,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -40.1,
+    "math_students_tested": 79,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683380107078",
@@ -186,7 +222,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 51.0,
+    "ela_students_tested": 73,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -79.7,
+    "math_students_tested": 74,
+    "math_dashboard_color": "Orange"
   },
   {
     "cds_code": "37683380107102",
@@ -213,7 +255,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 54.6,
+    "ela_students_tested": 70,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -35.6,
+    "math_students_tested": 73,
+    "math_dashboard_color": "Green"
   },
   {
     "cds_code": "37683380107086",
@@ -240,7 +288,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 61.5,
+    "ela_students_tested": 77,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -66.0,
+    "math_students_tested": 78,
+    "math_dashboard_color": "Orange"
   },
   {
     "cds_code": "37683383733508",
@@ -267,7 +321,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 58.8,
+    "ela_students_tested": 270,
+    "ela_dashboard_color": "Blue",
+    "math_distance_from_standard": 23.1,
+    "math_students_tested": 265,
+    "math_dashboard_color": "Blue"
   },
   {
     "cds_code": "37683380114025",
@@ -294,7 +354,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": -48.0,
+    "ela_students_tested": 315,
+    "ela_dashboard_color": "Orange",
+    "math_distance_from_standard": -136.1,
+    "math_students_tested": 327,
+    "math_dashboard_color": "Orange"
   },
   {
     "cds_code": "37683383733698",
@@ -321,7 +387,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": -13.9,
+    "ela_students_tested": 199,
+    "ela_dashboard_color": "Yellow",
+    "math_distance_from_standard": -75.4,
+    "math_students_tested": 198,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683383730181",
@@ -348,7 +420,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 64.3,
+    "ela_students_tested": 484,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -20.4,
+    "math_students_tested": 486,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683383734431",
@@ -375,7 +453,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 83.6,
+    "ela_students_tested": 293,
+    "ela_dashboard_color": "Blue",
+    "math_distance_from_standard": 2.2,
+    "math_students_tested": 294,
+    "math_dashboard_color": "Blue"
   },
   {
     "cds_code": "37683383734654",
@@ -402,7 +486,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 15.2,
+    "ela_students_tested": 343,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -85.3,
+    "math_students_tested": 347,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683383735750",
@@ -429,7 +519,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 50.2,
+    "ela_students_tested": 396,
+    "ela_dashboard_color": "Blue",
+    "math_distance_from_standard": -9.7,
+    "math_students_tested": 399,
+    "math_dashboard_color": "Green"
   },
   {
     "cds_code": "37683380107219",
@@ -456,7 +552,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 19.5,
+    "ela_students_tested": 318,
+    "ela_dashboard_color": "Green",
+    "math_distance_from_standard": -76.4,
+    "math_students_tested": 314,
+    "math_dashboard_color": "Yellow"
   },
   {
     "cds_code": "37683383730884",
@@ -483,7 +585,13 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 108.2,
+    "ela_students_tested": 485,
+    "ela_dashboard_color": "Blue",
+    "math_distance_from_standard": 69.4,
+    "math_students_tested": 485,
+    "math_dashboard_color": "Blue"
   },
   {
     "cds_code": "37683383730314",
@@ -510,6 +618,12 @@
     "directory_snapshot_date": "2026-10-29",
     "frpm_certified": "Y",
     "data_status": "complete",
-    "source_ids": "S1;S2;S3"
+    "source_ids": "S1;S2;S3",
+    "ela_distance_from_standard": 85.3,
+    "ela_students_tested": 316,
+    "ela_dashboard_color": "Blue",
+    "math_distance_from_standard": -16.5,
+    "math_students_tested": 317,
+    "math_dashboard_color": "Yellow"
   }
 ]

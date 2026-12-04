@@ -5,10 +5,14 @@ function Sources() {
             <h2>Data &amp; Sources</h2>
 
             <p>
-                The current comparison uses CDE enrollment, meal eligibility,
-                and graduation data for a 19-school pilot. These indicators
-                describe different populations and do not establish causation
-                or an overall ranking of school quality.
+                The site uses California Department of Education school locations,
+                meal eligibility, enrollment, and 2025 Dashboard English and math
+                Distance from Standard (from spring 2025 Smarter Balanced state
+                tests); Ed-Data school Comparisons for CAASPP % meeting/exceeding
+                standards (2025–26); and graduation rates for a 19-school San Diego
+                Unified comparison pilot. These indicators describe different
+                populations and do not establish causation or an overall ranking of
+                school quality.
             </p>
             <p>
                 <a href="https://github.com/annejuliam/CSE194CaliforniaEducation/blob/main/docs/RESOURCES.md">

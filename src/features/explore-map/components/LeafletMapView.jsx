@@ -19,6 +19,7 @@ export default function LeafletMapView({
   selectedSchoolId,
   onSelectSchool,
   onCameraChange,
+  colorMetric,
 }) {
   return (
     <Box
@@ -63,6 +64,7 @@ export default function LeafletMapView({
           schools={schools}
           selectedSchoolId={selectedSchoolId}
           onSelectSchool={onSelectSchool}
+          colorMetric={colorMetric}
         />
       </MapContainer>
     </Box>

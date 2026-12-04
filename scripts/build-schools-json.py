@@ -9,6 +9,7 @@ Inputs:
   data/csv/censusEnrollment2526_School-Level.csv
   data/csv/dashboardEla2025_School-Level.csv
   data/csv/dashboardMath2025_School-Level.csv
+  data/csv/eddata_caaspp_schools.csv  (Ed-Data Comparisons % met/exceeded)
   src/data/schools_sample.json   (graduation, only where the pilot has it)
 
 Output:
@@ -20,7 +21,10 @@ District-only rows and closed schools are left out.
 
 import csv
 import json
+import re
+import unicodedata
 import zipfile
+from collections import defaultdict
 from datetime import date
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -31,8 +35,11 @@ FRPM = ROOT / "data/csv/freeReducedLunch2526_FRPM_School-Level_Data.csv"
 ENROLLMENT = ROOT / "data/csv/censusEnrollment2526_School-Level.csv"
 ELA = ROOT / "data/csv/dashboardEla2025_School-Level.csv"
 MATH = ROOT / "data/csv/dashboardMath2025_School-Level.csv"
+EDDATA_CAASPP = ROOT / "data/csv/eddata_caaspp_schools.csv"
 PILOT = ROOT / "src/data/schools_sample.json"
 OUTPUT = ROOT / "public/data/schools.json"
+
+EDDATA_NAME_DISTRICT = re.compile(r"^(.*)\s+\(([^()]*)\)\s*$")
 
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
 
@@ -55,6 +62,97 @@ def to_float(value):
         return float(value)
     except ValueError:
         return None
+
+
+def to_share_from_percent(value):
+    """Ed-Data exports 0–100 percents; map metrics store shares as 0–1."""
+    if value is None or str(value).strip() == "" or str(value).strip().upper() == "N/A":
+        return None
+    number = to_float(value)
+    if number is None:
+        return None
+    if number > 1.0:
+        number = number / 100.0
+    return round(number, 4)
+
+
+def normalize_text(value):
+    text = unicodedata.normalize("NFKD", (value or "").lower().strip())
+    text = "".join(char for char in text if not unicodedata.combining(char))
+    text = text.replace("&", " and ")
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def parse_eddata_school_name(raw_name, district):
+    match = EDDATA_NAME_DISTRICT.match((raw_name or "").strip())
+    if match:
+        return match.group(1).strip(), match.group(2).strip()
+    return (raw_name or "").strip(), (district or "").strip()
+
+
+def load_eddata_caaspp(path):
+    """Index Ed-Data CAASPP rows for name+district(+county) joins."""
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        rows = list(csv.DictReader(handle))
+
+    by_key = defaultdict(list)
+    by_name_county = defaultdict(list)
+    by_name = defaultdict(list)
+
+    for row in rows:
+        name, district = parse_eddata_school_name(row.get("school_name"), row.get("district"))
+        county = (row.get("county") or "").strip()
+        record = {
+            "name": name,
+            "district": district or (row.get("district") or "").strip(),
+            "county": county,
+            "enrollment": to_int(row.get("enrollment")),
+            "caasppElaMetExceededShare": to_share_from_percent(row.get("caaspp_ela_pct_met_exceeded")),
+            "caasppMathMetExceededShare": to_share_from_percent(row.get("caaspp_math_pct_met_exceeded")),
+        }
+        key = (normalize_text(record["name"]), normalize_text(record["district"]), normalize_text(record["county"]))
+        by_key[key].append(record)
+        by_name_county[(normalize_text(record["name"]), normalize_text(record["county"]))].append(record)
+        by_name[normalize_text(record["name"])].append(record)
+
+    return {"by_key": by_key, "by_name_county": by_name_county, "by_name": by_name}
+
+
+def pick_eddata_match(candidates, enrollment):
+    if not candidates:
+        return None
+    if len(candidates) == 1:
+        return candidates[0]
+    if enrollment is not None:
+        exact = [row for row in candidates if row.get("enrollment") == enrollment]
+        if len(exact) == 1:
+            return exact[0]
+    return None
+
+
+def match_eddata_caaspp(indexes, name, district, county, enrollment):
+    key = (normalize_text(name), normalize_text(district), normalize_text(county))
+    match = pick_eddata_match(indexes["by_key"].get(key, []), enrollment)
+    if match:
+        return match
+
+    county_hits = indexes["by_name_county"].get((normalize_text(name), normalize_text(county)), [])
+    if len(county_hits) > 1:
+        county_hits = [row for row in county_hits if normalize_text(row["district"]) == normalize_text(district)] or county_hits
+    match = pick_eddata_match(county_hits, enrollment)
+    if match:
+        return match
+
+    name_hits = indexes["by_name"].get(normalize_text(name), [])
+    if len(name_hits) > 1:
+        filtered = [
+            row for row in name_hits
+            if normalize_text(row["district"]) == normalize_text(district)
+            or normalize_text(row["county"]) == normalize_text(county)
+        ]
+        name_hits = filtered or name_hits
+    return pick_eddata_match(name_hits, enrollment)
 
 
 def load_csv_by_cds(path):
@@ -123,6 +221,7 @@ def main():
     enrollment = load_csv_by_cds(ENROLLMENT)
     ela = load_csv_by_cds(ELA)
     math = load_csv_by_cds(MATH)
+    eddata = load_eddata_caaspp(EDDATA_CAASPP)
     pilot = {
         row["cds_code"]: row
         for row in json.loads(PILOT.read_text())
@@ -130,6 +229,7 @@ def main():
 
     schools = []
     skipped_no_location = 0
+    with_eddata = 0
     for row in directory:
         name = (row.get("School") or "").strip()
         if row.get("StatusType") != "Active" or name in ("", "No Data"):
@@ -146,18 +246,24 @@ def main():
         ela_row = ela.get(code, {})
         math_row = math.get(code, {})
         grad = pilot.get(code, {})
+        district = row.get("District") or ""
+        county = row.get("County") or ""
+        enrollment_k12 = to_int(meal.get("Enrollment  (K-12)")) or to_int(enrolled.get("Total Enrollment"))
+        eddata_row = match_eddata_caaspp(eddata, name, district, county, enrollment_k12) or {}
+        if eddata_row:
+            with_eddata += 1
 
         schools.append({
             "id": code,
             "name": name,
-            "detail": row.get("District") or "",
-            "county": row.get("County") or "",
+            "detail": district,
+            "county": county,
             "city": row.get("City") or "",
             "coords": [round(lng, 5), round(lat, 5)],
             "schoolType": row.get("SOCType") or None,
             "charter": row.get("Charter") or None,
             "academicYear": meal.get("Academic Year") or enrolled.get("Academic Year"),
-            "enrollmentK12": to_int(meal.get("Enrollment  (K-12)")) or to_int(enrolled.get("Total Enrollment")),
+            "enrollmentK12": enrollment_k12,
             "frpmEligibleCount": to_int(meal.get("FRPM Count  (K-12)")),
             "frpmEligibleShare": to_float(meal.get("Percent (%)  Eligible FRPM  (K-12)")),
             "socioeconomicallyDisadvantaged": to_int(enrolled.get("Socioeconomically Disadvantaged")),
@@ -167,6 +273,8 @@ def main():
             "mathDistanceFromStandard": to_float(math_row.get("Distance from Standard")),
             "mathStudentsTested": to_int(math_row.get("Students Tested")),
             "mathDashboardColor": math_row.get("Dashboard Color") or None,
+            "caasppElaMetExceededShare": eddata_row.get("caasppElaMetExceededShare"),
+            "caasppMathMetExceededShare": eddata_row.get("caasppMathMetExceededShare"),
             "gradCombinedShare": grad.get("grad_combined_share"),
             "gradCombinedCount": grad.get("grad_combined_count"),
             "gradCombinedCohort": grad.get("grad_combined_cohort"),
@@ -175,17 +283,24 @@ def main():
 
     schools.sort(key=lambda school: (school["county"], school["name"], school["id"]))
     with_frpm = sum(school["frpmEligibleShare"] is not None for school in schools)
+    with_caaspp = sum(
+        school["caasppElaMetExceededShare"] is not None or school["caasppMathMetExceededShare"] is not None
+        for school in schools
+    )
 
     output = {
         "meta": {
             "title": "California Public Schools: Does inequality shape education?",
-            "description": "Active California public schools with CDE directory coordinates, joined to FRPM, enrollment, and Dashboard ELA/Math where those files have a matching CDS code.",
+            "description": "Active California public schools with CDE directory coordinates, joined to FRPM, enrollment, Dashboard ELA/Math Distance from Standard, and Ed-Data CAASPP % meeting/exceeding standards where matched.",
             "count": len(schools),
             "withFrpm": with_frpm,
+            "withEdDataCaaspp": with_caaspp,
             "skippedActiveWithoutCoordinates": skipped_no_location,
             "scope": "Active California schools with latitude and longitude. Closed schools and district-only rows are excluded.",
             "directoryFile": "data/raw/pubschls.xlsx",
             "directoryDate": "2026-11-22",
+            "edDataCaasppFile": "data/csv/eddata_caaspp_schools.csv",
+            "edDataCaasppYear": "2025-26",
             "colorMetric": "frpmEligibleShare",
             "colorMetricLabel": "FRPM eligibility (K–12)",
             "updated": date.today().isoformat(),
@@ -195,7 +310,8 @@ def main():
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(output) + "\n")
-    print(f"Wrote {len(schools)} schools ({with_frpm} with FRPM) to {OUTPUT.relative_to(ROOT)}")
+    print(f"Wrote {len(schools)} schools ({with_frpm} with FRPM, {with_caaspp} with Ed-Data CAASPP) to {OUTPUT.relative_to(ROOT)}")
+    print(f"Matched Ed-Data rows onto {with_eddata} directory schools")
     print(f"Skipped {skipped_no_location} active schools with no coordinates")
 
 
