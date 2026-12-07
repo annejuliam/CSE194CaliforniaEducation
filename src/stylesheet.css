@@ -284,3 +284,21 @@ a:focus-visible {
         transition: none !important;
     }
 }
+
+.correlation-section {
+    margin: 40px auto;
+    padding: 24px;
+    max-width: 1100px;
+}
+
+.correlation-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 24px auto;
+    border-radius: 8px;
+}
+
+.correlation-section p {
+    line-height: 1.6;
+}

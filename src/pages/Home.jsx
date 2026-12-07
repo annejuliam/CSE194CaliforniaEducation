@@ -1,6 +1,7 @@
 import Main from "./Main"
 import About from "./About"
 import Comparison from "./Comparison"
+import Correlation from "./Correlation"
 import Sources from "./Sources"
 import Footer from "./footer"
 import NavBar from "../components/NavBar"
@@ -16,6 +17,7 @@ export default function Home() {
                 <About />
                 <Main />
                 <Comparison />
+                <Correlation />
                 <Sources />
             </main>
 
