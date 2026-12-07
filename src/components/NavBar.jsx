@@ -35,6 +35,7 @@ function NavBar() {
                     <li><a href="#about">About</a></li>
                     <li><a href="#explore-map">Explore Map</a></li>
                     <li><a href="#comparison">Compare Schools</a></li>
+                    <li><a href="#correlation">What the Data Shows</a></li>
                     <li><a href="#sources">Data & Sources</a></li>
                 </ul>
             </nav>
