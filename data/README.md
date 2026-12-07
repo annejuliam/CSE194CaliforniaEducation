@@ -14,10 +14,10 @@ These files cover California but do not have coordinates. They are joined to the
 |---|---|
 | `csv/freeReducedLunch2526_FRPM_School-Level_Data.csv` | FRPM eligibility (economic-need proxy) |
 | `csv/censusEnrollment2526_School-Level.csv` | Enrollment |
-| `csv/dashboardEla2025_School-Level.csv` | Dashboard ELA Distance from Standard |
-| `csv/dashboardMath2025_School-Level.csv` | Dashboard Math Distance from Standard |
+| `csv/dashboardEla2025_School-Level.csv` | 2025 Dashboard ELA Distance from Standard (state Smarter Balanced / CAASPP) |
+| `csv/dashboardMath2025_School-Level.csv` | 2025 Dashboard Math Distance from Standard (state Smarter Balanced / CAASPP) |
 
-`src/data/schools_sample.json` still supplies graduation rates for the 19 San Diego Unified pilot schools. Other schools show graduation as unavailable.
+`src/data/schools_sample.json` is the 19-school San Diego Unified comparison pilot. It includes graduation plus joined ELA/Math Distance from Standard for the comparison table. On the statewide map, graduation is only filled for those pilot schools; ELA/Math come from the Dashboard CSVs for ~9,200 schools.
 
 ## Rebuild the file the app loads
 

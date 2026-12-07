@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useMap } from 'react-leaflet'
 import L from 'leaflet'
-import { colorForFrpm } from '../config'
+import { colorForMetric } from '../config'
 
 const LABEL_ZOOM = 12
 const MAX_LABELS = 40
@@ -12,7 +12,12 @@ const MAX_LABELS = 40
  * React components per school would be too slow at statewide scale (~10k points).
  * Names appear on hover. When zoomed in, a limited set of names stays on the map.
  */
-export default function SchoolMarkers({ schools, selectedSchoolId, onSelectSchool }) {
+export default function SchoolMarkers({
+  schools,
+  selectedSchoolId,
+  onSelectSchool,
+  colorMetric,
+}) {
   const map = useMap()
   const markersRef = useRef(new Map())
   const onSelectRef = useRef(onSelectSchool)
@@ -33,7 +38,7 @@ export default function SchoolMarkers({ schools, selectedSchoolId, onSelectSchoo
         radius: 4,
         weight: 1,
         color: '#ffffff',
-        fillColor: colorForFrpm(school.frpmEligibleShare),
+        fillColor: colorForMetric(colorMetric, school[colorMetric.field]),
         fillOpacity: 0.9,
       })
       marker.bindTooltip(school.name, { direction: 'top', sticky: true })
@@ -43,10 +48,6 @@ export default function SchoolMarkers({ schools, selectedSchoolId, onSelectSchoo
     }
 
     markersRef.current = markers
-
-    for (const { marker, school } of markers.values()) {
-      marker.options.title = school.name
-    }
 
     const refreshLabels = () => {
       const zoom = map.getZoom()
@@ -77,7 +78,7 @@ export default function SchoolMarkers({ schools, selectedSchoolId, onSelectSchoo
       group.remove()
       markersRef.current = new Map()
     }
-  }, [map, schools])
+  }, [map, schools, colorMetric])
 
   useEffect(() => {
     for (const [id, { marker }] of markersRef.current) {
@@ -89,7 +90,7 @@ export default function SchoolMarkers({ schools, selectedSchoolId, onSelectSchoo
       })
       if (selected) marker.bringToFront()
     }
-  }, [selectedSchoolId, schools])
+  }, [selectedSchoolId, schools, colorMetric])
 
   return null
 }

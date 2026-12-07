@@ -1,12 +1,11 @@
 import { Box, Typography } from '@mui/material'
-import { FRPM_COLOR_STOPS } from '../config'
 
-/** Color legend for FRPM eligibility (the map’s fill metric). */
-export default function MapLegend() {
+/** Color legend for the active map fill metric. */
+export default function MapLegend({ metric }) {
   return (
     <Box
       component="aside"
-      aria-label="FRPM eligibility color legend"
+      aria-label={`${metric.label} color legend`}
       sx={{
         bgcolor: 'background.paper',
         border: 1,
@@ -15,14 +14,14 @@ export default function MapLegend() {
         px: 1.5,
         py: 1,
         boxShadow: 1,
-        maxWidth: 280,
+        maxWidth: 300,
       }}
     >
       <Typography variant="caption" sx={{ fontWeight: 700, display: 'block', mb: 0.75 }}>
-        FRPM eligibility (K–12)
+        {metric.label}
       </Typography>
       <Box sx={{ display: 'flex', height: 10, borderRadius: 0.5, overflow: 'hidden', mb: 0.5 }}>
-        {FRPM_COLOR_STOPS.map((stop) => (
+        {metric.stops.map((stop) => (
           <Box
             key={stop.label}
             title={stop.label}
@@ -36,14 +35,14 @@ export default function MapLegend() {
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
         <Typography variant="caption" color="text.secondary">
-          Lower
+          {metric.lowCaption}
         </Typography>
         <Typography variant="caption" color="text.secondary">
-          Higher
+          {metric.highCaption}
         </Typography>
       </Box>
       <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.5 }}>
-        Proxy for student economic need — not household income.
+        {metric.note}
       </Typography>
     </Box>
   )
