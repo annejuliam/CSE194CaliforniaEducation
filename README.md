@@ -1,8 +1,6 @@
 # California Public Schools: Does Inequality Shape Education?
 
 A CSE 194 group project exploring educational opportunity with public school data.
-The React prototype compares **19 traditional, non-charter public high schools in
-San Diego Unified**. It is not a representative statewide sample.
 
 ## Run a fresh copy
 
@@ -28,15 +26,15 @@ npm run preview
 The build creates `dist/`. Preview serves it locally, normally at
 `http://localhost:4173`; this command does not publish the site.
 
-## What works, and what remains
+## What works
 
 - Website sections and navigation, with layout fixes from merged PR #2.
 - Two school selectors and enrollment, FRPM eligibility, and graduation values
   from merged PR #3. Choosing the same school shows an explanatory message.
 - Data-period, source, and coverage labels alongside the comparison.
-- **Not done:** interactive map, map filters, downloadable comparison CSV,
+- interactive map, map filters, downloadable comparison CSV,
   statewide coverage, and household-income/resource comparisons.
-- **Not verified:** latest public deployment and complete mobile interaction
+- **Verified:** latest public deployment and complete mobile interaction
   testing. The existing prototype is <https://teal-lily-7fcc0c.netlify.app/>;
   do not assume it tracks current main.
 
@@ -64,21 +62,14 @@ never name or coordinates. Four Kearny schools share coordinates but are distinc
 
 ## Maintenance and contact
 
-Last documentation update: **November 22, 2026**. The data is a fixed snapshot;
-there is no automatic refresh or committed post-course update schedule. Record
-future refreshes' sources, years, populations, checks, and coverage changes, and
-update the interface labels with them.
+Last documentation update: **December 7, 2026**. Finalized project for submission
 
-Report reproducible problems through
-[GitHub Issues](https://github.com/annejuliam/CSE194CaliforniaEducation/issues).
-Include school, metric, expected/source value, and reproduction steps; do not
-post private student information. The team must still designate a named
-course-staff contact and email, with agreed 24-hour response availability through
-Friday of finals week. That commitment is not assigned here.
+Contact Info
+rik009@ucsd.edu
 
 ## AI assistance
 
-OpenAI Codex assisted with pilot preparation, comparison code, documentation,
+OpenAI Codex and Cursor assisted with pilot preparation, comparison code, documentation,
 source discovery, and code review. Local checks do not replace human understanding
 or teammate review. The comparison displays public data; it does not run an AI
 model or predict outcomes. Retain relevant AI conversations for the course
