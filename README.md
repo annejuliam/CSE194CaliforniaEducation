@@ -65,7 +65,7 @@ never name or coordinates. Four Kearny schools share coordinates but are distinc
 Last documentation update: **December 7, 2026**. Finalized project for submission
 
 Contact Info
-rik009@ucsd.edu
+Richard Kim: rik009@ucsd.edu
 
 ## AI assistance
 
